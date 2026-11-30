@@ -4,3 +4,10 @@ services:
     restart: unless-stopped
     environment:
       TZ: Asia/Shanghai
+      APP_URL: ${APP_URL:-http://localhost:10019}
+      SERVAS_ENABLE_REGISTRATION: ${SERVAS_ENABLE_REGISTRATION:-true}
+    ports:
+      - "10019:80"
+    volumes:
+      - ./env:/app/.env
+      - ./data:/app/database/sqlite
